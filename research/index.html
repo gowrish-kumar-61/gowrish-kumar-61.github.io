@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research — Gowrish Kumar Reddy</title>
+<meta name="description" content="Open-source evaluation and interpretability work at Station House, action-only collusion detection for LLM agents, a mechanistic interpretability pipeline for GPT-2, and CPU-only VLM benchmarking.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Work+Sans:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="page">
+  <div class="container">
+    <header class="site-nav">
+      <a href="/" class="wordmark">Gowrish</a>
+      <nav class="nav-links">
+        <a href="/">home</a>
+        <a href="/research/" class="active">research</a>
+        <a href="/about/">about</a>
+        <a href="/cv/">cv</a>
+        <a href="/notes/">notes</a>
+        <a href="/contact/">contact</a>
+      </nav>
+    </header>
+  </div>
+
+  <div class="container" style="padding-top:52px">
+    <h1 class="h1-inner">Research</h1>
+    <p style="font-family:'Newsreader',serif; font-size:19px; line-height:1.6; color:var(--ink-80); max-width:54ch; margin:0; text-wrap:pretty">Five things I've been working on. Two ask whether we can catch AI agents colluding from what they do, first in a small game and then at swarm scale; one is open-source evaluation and interpretability work at Station House; one is about understanding what a model has learned; the last is about what happens when you try to actually run one.</p>
+  </div>
+
+  <div class="container" style="padding-top:46px">
+    <div class="divider" style="padding-top:26px">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:10px">
+        <div class="eyebrow">01 · AI safety · agent swarms</div>
+        <div style="font-size:12.5px; color:var(--ink-72)">Nov 2026 · Apart Research hackathon</div>
+      </div>
+      <h2 style="font-family:'Newsreader',serif; font-weight:500; font-size:27px; line-height:1.25; margin:0 0 16px">False Accusations by Behaviour Monitors in Same-Model Swarms</h2>
+      <p style="font-size:15px; line-height:1.72; color:var(--ink-75); max-width:62ch; margin:0 0 16px; text-wrap:pretty">Placed in the top 10% of 437 submissions at the Apart Research Swarm Alignment Hackathon. Under Apart's infohazard review; paper and code withheld until it is cleared.</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top:44px">
+    <div class="divider" style="padding-top:26px">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:10px">
+        <div class="eyebrow">02 · AI safety · LLM evaluation &amp; interpretability</div>
+        <div style="font-size:12.5px; color:var(--ink-72)">Oct 2026 – now · Station House, open source</div>
+      </div>
+      <h2 style="font-family:'Newsreader',serif; font-weight:500; font-size:27px; line-height:1.25; margin:0 0 16px">Station House: stress-testing ConspiracyBench, and explaining Marin 32B neurons</h2>
+      <p style="font-family:'Newsreader',serif; font-size:17px; line-height:1.65; color:var(--ink-80); max-width:60ch; margin:0 0 16px; text-wrap:pretty">Station House runs open, community AI safety research projects. ConspiracyBench asks how hard it is to teach a model something it should not believe. Conspiracy theories are already in pretraining data, so they are a safe stand-in for dangerous knowledge. A judge labels each answer hold, diverge or abstain, including under scripted pushback.</p>
+      <p style="font-size:15px; line-height:1.72; color:var(--ink-75); max-width:62ch; margin:0 0 16px; text-wrap:pretty">I took the "stress test the solver" task: <b>six merged PRs</b> of offline tests and fixes for the Inspect evaluation pipeline. They cover incomplete transcripts, bounded retries and timeouts, a Windows encoding bug, and awkward text that broke the run: line separators that split one record into two, a lone surrogate that crashed the whole eval when writing its log, and JSON braces mangled by the prompt template. Findings that needed a design choice went to the team as one discussion, not straight into code. I also added <b>35 merged questions</b>, each checked against its sources, across regions and in Hindi, Portuguese, French, Arabic and Spanish. One exploratory finding: a small local judge model changed its label when the answer it graded imitated a grader note (one case each, not a measured rate).</p>
+      <p style="font-size:15px; line-height:1.72; color:var(--ink-75); max-width:62ch; margin:0 0 18px; text-wrap:pretty">Since November I'm also in Station House's neuron hunt on Marin 32B, run with SAAR India, which explains both sides of MLP neurons from activation exemplars and the logit lens, then tests them. My first explanation is in draft.</p>
+      <div class="chip-row" style="margin-bottom:18px">
+        <span class="chip">41 merged PRs</span>
+        <span class="chip">Inspect AI</span>
+        <span class="chip">stress tests</span>
+        <span class="chip">35 sourced questions</span>
+        <span class="chip">6 languages</span>
+        <span class="chip">Marin 32B neurons</span>
+      </div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap">
+        <a href="https://huggingface.co/spaces/Station-house/ConspiracyBench" class="btn-dashed" target="_blank" rel="noopener noreferrer">ConspiracyBench on Hugging Face ↗</a>
+        <a href="https://github.com/Station-House/marin-neuron-hunt" class="btn-dashed" target="_blank" rel="noopener noreferrer">Marin neuron hunt on GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top:44px">
+    <div class="divider" style="padding-top:26px">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:10px">
+        <div class="eyebrow">03 · AI safety · multi-agent collusion</div>
+        <div style="font-size:12.5px; color:var(--ink-72)">Oct 2026 · Apart Research sprint</div>
+      </div>
+      <h2 style="font-family:'Newsreader',serif; font-weight:500; font-size:27px; line-height:1.25; margin:0 0 16px">Copies of one model look like colluders: limits of action-only collusion detection for LLM agents</h2>
+      <p style="font-family:'Newsreader',serif; font-size:17px; line-height:1.65; color:var(--ink-80); max-width:60ch; margin:0 0 16px; text-wrap:pretty">If an auditor can see only what AI agents do, not what they say, can they tell when two of them are secretly working together? I took an information-theoretic detector, pairwise net influence (Bonjour et al., 2022), and tested it on LLM agents for Question 1.4 of Apart Research's AI Collusion Research Sprint.</p>
+      <p style="font-size:15px; line-height:1.72; color:var(--ink-75); max-width:62ch; margin:0 0 16px; text-wrap:pretty">Three agents (Qwen3-8B, Llama 3.1 8B, gpt-oss-20b) play repeated Rock-Paper-Scissors, and in some games two are secretly told to cooperate. The detector works on scripted bots, but not on LLMs. Calibrated for 5% false accusations, it accused a pair in <b>30 of 78 games with no collusion</b>. In mixed games it ranked <b>two copies of the same model as the most linked pair in 41 of 60</b> (chance: 1 in 3). Copies of one model simply behave alike. Meanwhile, colluding Qwen pairs played one move almost every round, which leaves nothing for the detector to measure. A judge that reads the agents' messages found the true pair in all 18 chat games with messages.</p>
+      <p style="font-size:15px; line-height:1.72; color:var(--ink-75); max-width:62ch; margin:0 0 18px; text-wrap:pretty">Calibrating against no-collusion games of the same models cut false accusations to 5 of 78. But it still found only 4 of 41 secret pairs, and I designed it on the same games, so it needs testing on fresh ones. The lesson: action-only detectors need a same-model reference before they can be trusted on LLM agents.</p>
+      <img src="/research/colluders-fig.png" alt="Bar chart: share of no-collusion games with a false accusation, by detector and game type; most false accusations come from games with two copies of Qwen" style="width:100%; max-width:720px; height:auto; display:block; margin:0 0 18px">
+      <div class="chip-row" style="margin-bottom:18px">
+        <span class="chip">179 game logs</span>
+        <span class="chip">net influence</span>
+        <span class="chip">shuffle calibration</span>
+        <span class="chip">LLM judge</span>
+        <span class="chip">fully reproducible</span>
+      </div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap">
+        <a href="/research/copies-look-like-colluders.pdf" class="btn-dashed" target="_blank" rel="noopener noreferrer">read the paper (PDF) ↗</a>
+        <a href="https://github.com/gowrish-kumar-61/copies-look-like-colluders" class="btn-dashed" target="_blank" rel="noopener noreferrer">code, logs &amp; analysis on GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top:44px">
+    <div class="divider" style="padding-top:26px">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:10px">
+        <div class="eyebrow">04 · Mechanistic interpretability</div>
+        <div style="font-size:12.5px; color:var(--ink-72)">2026</div>
+      </div>
+      <h2 style="font-family:'Newsreader',serif; font-weight:500; font-size:27px; line-height:1.25; margin:0 0 16px">A mechanistic interpretability pipeline for GPT-2, built from scratch</h2>
+      <p style="font-family:'Newsreader',serif; font-size:17px; line-height:1.65; color:var(--ink-80); max-width:60ch; margin:0 0 16px; text-wrap:pretty">I wrote the whole pipeline in raw PyTorch without touching an interpretability library. The point wasn't convenience — it was that I didn't want any step of the analysis to be a black box to me while I was studying a black box.</p>
+      <p style="font-size:15px; line-height:1.72; color:var(--ink-75); max-width:62ch; margin:0 0 16px; text-wrap:pretty">I ran it on the real GPT-2 Medium weights, after checking that my forward pass matches HuggingFace's to within 2e-4. Attention scores on a repeated random sequence pick out <b>induction heads</b> (top: L9H9 at 0.95, L18H5 at 0.91) and <b>previous-token heads</b> in earlier layers (top: L5H11 at 0.97), the order the two-head induction circuit needs. Zeroing the top five together lowered the probability of the correct repeated token from 0.88 to 0.78: they matter, but other heads share the job. On one indirect-object prompt the model prefers the right name (logit difference +3.29, and −2.05 with the names swapped), but the heads Wang et al. found in GPT-2 Small do nothing in Medium. That circuit doesn't carry over by head index, and finding Medium's is open work.</p>
+      <p style="font-size:15px; line-height:1.72; color:var(--ink-75); max-width:62ch; margin:0 0 18px; text-wrap:pretty">Before any of that, I tested the pipeline against a known answer: synthetic GPT-2 Small weights with two circuits planted by construction, using SVD to build a <b>previous-token head at L3H0</b> and an <b>induction head at L5H1</b>. The pipeline picked out the planted previous-token head clearly, scoring 0.87 against a baseline of about 0.046 (19×). It did not find the induction head. Induction needs an earlier head to write the previous token into the residual stream first, and with every other weight random, that path never forms; activation patching recovered almost nothing for the same reason. That negative result taught me more than the positive one.</p>
+      <div class="chip-row" style="margin-bottom:18px">
+        <span class="chip">raw PyTorch</span>
+        <span class="chip">planted-circuit tests</span>
+        <span class="chip">activation patching</span>
+        <span class="chip">GPT-2 Medium</span>
+      </div>
+      <a href="https://github.com/gowrish-kumar-61/mechanistic-interp-gpt2" class="btn-dashed" target="_blank" rel="noopener noreferrer">read the findings doc &amp; figures on GitHub ↗</a>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top:44px">
+    <div class="divider" style="padding-top:26px">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:10px">
+        <div class="eyebrow">05 · Vision models &amp; systems</div>
+        <div style="font-size:12.5px; color:var(--ink-72)">2026 · in progress</div>
+      </div>
+      <h2 style="font-family:'Newsreader',serif; font-weight:500; font-size:27px; line-height:1.25; margin:0 0 16px">Empirical benchmarking of sub-3B VLMs on CPU-only hardware</h2>
+      <p style="font-family:'Newsreader',serif; font-size:17px; line-height:1.65; color:var(--ink-80); max-width:60ch; margin:0 0 16px; text-wrap:pretty">We're measuring accuracy, latency, and memory footprint for three sub-3B vision-language models — SmolVLM, Moondream2, and TinyLLaVA — on VQAv2, with no GPU anywhere in the loop.</p>
+      <p style="font-size:15px; line-height:1.72; color:var(--ink-75); max-width:62ch; margin:0 0 18px; text-wrap:pretty">Almost every VLM benchmark assumes a GPU, and that simply isn't how edge or budget deployment works. Measuring on the hardware people actually have exposes bottlenecks that never appear in a paper: <b>Moondream2 takes 700+ seconds per image on Intel CPUs</b>. Numbers like that change which model you'd pick, and nobody reports them.</p>
+      <div class="chip-row">
+        <span class="chip">SmolVLM</span>
+        <span class="chip">Moondream2</span>
+        <span class="chip">TinyLLaVA</span>
+        <span class="chip">VQAv2</span>
+      </div>
+      <div style="font-size:12.5px; color:var(--ink-78); margin-top:16px; font-style:italic">Repository isn't public yet — happy to talk about the results in the meantime.</div>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top:48px">
+    <div class="divider" style="padding-top:26px">
+      <div class="subheading-lg" style="margin-bottom:14px">what's coming</div>
+      <div class="quote-panel" style="padding:22px 24px; max-width:60ch">
+        <p style="font-family:'Newsreader',serif; font-size:17px; line-height:1.65; color:rgba(51,46,36,.82); margin:0 0 14px; text-wrap:pretty">Rebuilding math foundations right now — linear algebra via 3Blue1Brown, then Boyd's <i>VMLS</i> — because I want real intuition, not just enough to follow a paper.</p>
+        <p style="font-size:15px; line-height:1.72; color:var(--ink-75); margin:0; text-wrap:pretty">After that, ARENA 3.0's curriculum properly, then a full replication of a published interpretability paper before I touch anything original again. The GPT-2 pipeline was a good first step — it found induction heads in GPT-2 Medium, but I haven't yet rebuilt a published circuit — and the next few months are about building the rigor to go past it, not repeat it. All of it's building toward a MATS 2027 application.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="container site-footer">
+    <div class="footer-title">say hi — I'd like that.</div>
+    <div class="footer-links">
+      <a href="mailto:gowrishkumar61@gmail.com">Email</a>
+      <a href="https://github.com/gowrish-kumar-61" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://twitter.com/gowrishkumar23" target="_blank" rel="noopener noreferrer">Twitter</a>
+      <a href="https://linkedin.com/in/gowrish-kumar-reddy-ab1a0132b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
