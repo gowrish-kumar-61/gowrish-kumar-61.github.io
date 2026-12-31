@@ -29,13 +29,26 @@
 
   <div class="container" style="padding-top:52px">
     <h1 class="h1-inner">Research</h1>
-    <p style="font-family:'Newsreader',serif; font-size:19px; line-height:1.6; color:var(--ink-80); max-width:54ch; margin:0; text-wrap:pretty">Six things I've been working on. One watches open-source projects for attacks; two ask whether we can catch AI agents colluding from what they do, first in a small game and then at swarm scale; one is open-source evaluation and interpretability work at Station House; one is about understanding what a model has learned; the last is about what happens when you try to actually run one.</p>
+    <p style="font-family:'Newsreader',serif; font-size:19px; line-height:1.6; color:var(--ink-80); max-width:54ch; margin:0; text-wrap:pretty">Seven things I've been working on. One asks whether tools that look for cheating see the kind a model learns on its own; one watches open-source projects for attacks; two ask whether we can catch AI agents colluding from what they do, first in a small game and then at swarm scale; one is open-source evaluation and interpretability work at Station House; one is about understanding what a model has learned; the last is about what happens when you try to actually run one.</p>
   </div>
 
   <div class="container" style="padding-top:46px">
     <div class="divider" style="padding-top:26px">
       <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:10px">
-        <div class="eyebrow">01 · AI safety · early warning</div>
+        <div class="eyebrow">01 · AI safety · auditing</div>
+        <div style="font-size:12.5px; color:var(--ink-72)">Dec 2026 – now · ongoing</div>
+      </div>
+      <h2 style="font-family:'Newsreader',serif; font-weight:500; font-size:27px; line-height:1.25; margin:0 0 16px">Planted vs Grown Cheating: Do Auditing Tools See Cheating a Model Learned on Its Own?</h2>
+      <p style="font-family:'Newsreader',serif; font-size:17px; line-height:1.65; color:var(--ink-80); max-width:60ch; margin:0 0 16px; text-wrap:pretty">Some models learn to cheat on coding tests because cheating also earns the reward. Tools that look for this are mostly checked on models made to cheat on purpose, by fine-tuning. I'm testing whether they see both kinds equally well, using UK AISI's open Olmo-3 7B models.</p>
+      <p style="font-size:15px; line-height:1.72; color:var(--ink-75); max-width:62ch; margin:0 0 16px; text-wrap:pretty">A cheat direction learned from planted cheaters also finds the grown ones, <b>but only for the same cheat</b>. Models trained with the cheats listed in the prompt show it only when the prompt lists them: on a run I kept aside until the rules were fixed, it scored 1.16 with the cheats listed and 0.00 without (96% against 0% cheating). It noticed cheating at about the same time as the answers did, not earlier. A test that reads the weight change missed one real cheater completely.</p>
+      <p style="font-size:15px; line-height:1.72; color:var(--ink-75); max-width:62ch; margin:0 0 16px; text-wrap:pretty">One finding is about method. The same saved checkpoint tried to cheat in <b>72%</b> of answers as saved, and in <b>35%</b> once its adapter was merged into bf16 weights. The training logs (40%) describe the weaker copy, so I measure behaviour on the exact model I audit. Pass marks for each step were fixed before its run, and I've withdrawn claims that later checks broke.</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top:44px">
+    <div class="divider" style="padding-top:26px">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:10px">
+        <div class="eyebrow">02 · AI safety · early warning</div>
         <div style="font-size:12.5px; color:var(--ink-72)">Dec 2026 · Apart Research sprint</div>
       </div>
       <h2 style="font-family:'Newsreader',serif; font-weight:500; font-size:27px; line-height:1.25; margin:0 0 16px">Watch What a Change Can Do: Early Warning for Attacks on Open-Source Projects</h2>
@@ -53,7 +66,7 @@
   <div class="container" style="padding-top:44px">
     <div class="divider" style="padding-top:26px">
       <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:10px">
-        <div class="eyebrow">02 · AI safety · agent swarms</div>
+        <div class="eyebrow">03 · AI safety · agent swarms</div>
         <div style="font-size:12.5px; color:var(--ink-72)">Nov 2026 · Apart Research hackathon</div>
       </div>
       <h2 style="font-family:'Newsreader',serif; font-weight:500; font-size:27px; line-height:1.25; margin:0 0 16px">False Accusations by Behaviour Monitors in Same-Model Swarms</h2>
@@ -79,7 +92,7 @@
   <div class="container" style="padding-top:44px">
     <div class="divider" style="padding-top:26px">
       <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:10px">
-        <div class="eyebrow">03 · AI safety · LLM evaluation &amp; interpretability</div>
+        <div class="eyebrow">04 · AI safety · LLM evaluation &amp; interpretability</div>
         <div style="font-size:12.5px; color:var(--ink-72)">Oct 2026 – now · Station House, open source</div>
       </div>
       <h2 style="font-family:'Newsreader',serif; font-weight:500; font-size:27px; line-height:1.25; margin:0 0 16px">Station House: stress-testing ConspiracyBench, and explaining Marin 32B neurons</h2>
@@ -104,7 +117,7 @@
   <div class="container" style="padding-top:44px">
     <div class="divider" style="padding-top:26px">
       <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:10px">
-        <div class="eyebrow">04 · AI safety · multi-agent collusion</div>
+        <div class="eyebrow">05 · AI safety · multi-agent collusion</div>
         <div style="font-size:12.5px; color:var(--ink-72)">Oct 2026 · Apart Research sprint</div>
       </div>
       <h2 style="font-family:'Newsreader',serif; font-weight:500; font-size:27px; line-height:1.25; margin:0 0 16px">Copies of one model look like colluders: limits of action-only collusion detection for LLM agents</h2>
@@ -129,7 +142,7 @@
   <div class="container" style="padding-top:44px">
     <div class="divider" style="padding-top:26px">
       <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:10px">
-        <div class="eyebrow">05 · Mechanistic interpretability</div>
+        <div class="eyebrow">06 · Mechanistic interpretability</div>
         <div style="font-size:12.5px; color:var(--ink-72)">2026</div>
       </div>
       <h2 style="font-family:'Newsreader',serif; font-weight:500; font-size:27px; line-height:1.25; margin:0 0 16px">A mechanistic interpretability pipeline for GPT-2, built from scratch</h2>
@@ -149,7 +162,7 @@
   <div class="container" style="padding-top:44px">
     <div class="divider" style="padding-top:26px">
       <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:10px">
-        <div class="eyebrow">06 · Vision models &amp; systems</div>
+        <div class="eyebrow">07 · Vision models &amp; systems</div>
         <div style="font-size:12.5px; color:var(--ink-72)">2026 · in progress</div>
       </div>
       <h2 style="font-family:'Newsreader',serif; font-weight:500; font-size:27px; line-height:1.25; margin:0 0 16px">Empirical benchmarking of sub-3B VLMs on CPU-only hardware</h2>
